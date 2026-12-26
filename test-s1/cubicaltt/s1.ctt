@@ -1,0 +1,9 @@
+module s1 where
+
+Path (A : U) (a b : A) : U = PathP (<i> A) a b
+
+data S1 = base
+        | loop <i> [ (i=0) -> base
+                   , (i=1) -> base ]
+
+loop1 : Path S1 base base = <i> loop{S1} @ i

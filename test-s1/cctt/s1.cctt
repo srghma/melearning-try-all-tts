@@ -1,0 +1,15 @@
+higher inductive S¹ :=
+    base
+  | loop (i : I)[i=0. base; i=1. base];
+
+ΩS¹ : U :=
+  base = base;
+
+loop1 : ΩS¹ :=
+  λ i. loop i;
+
+S¹rec : (C : U) → (b : C) → (b = b) → S¹ → C :=
+  λ C b l. λ[
+    base. b;
+    loop i. l i
+  ];

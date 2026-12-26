@@ -1,0 +1,14 @@
+Eq : {A : U} → A → A → U
+ = λ {A} x y. (P : A → U) → P x → P y
+
+refl : {A : U}{x : A} → Eq x x
+ = λ P px. px
+
+S1 : U
+ = (X : U) → (b : X) → Eq b b → X
+
+base : S1
+ = λ X b l. b
+
+recS1 : {X : U} → (b : X) → Eq b b → S1 → X
+ = λ b l s. s _ b l

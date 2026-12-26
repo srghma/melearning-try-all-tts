@@ -1,0 +1,19 @@
+def path (A : type) (a b : A) : type :=
+  ext i => A with [i=0 => a | i=1 => b]
+
+def Ω1s1 : type :=
+  path circle base base
+
+def loop1 : Ω1s1 :=
+  i => loop i
+
+def loop2 : Ω1s1 :=
+  i =>
+  hcom circle 0 1 {∂ i} {k =>
+    [ k=0 => loop i
+    | i=0 => base
+    | i=1 => loop k
+    ]
+  }
+
+#normalize {loop2}

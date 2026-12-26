@@ -1,0 +1,5 @@
+(* Generate the parameters of a BLAS rotation while preserving linearity. *)
+let !rotation (d1 : !elt) (d2 : !elt) (b1 : !elt) (b2 : !elt) =
+  let ((d1, d2), (b1, p)) = rotmg (d1, d2) (b1, b2) in
+  ((d1, d2), (b1, p)) in
+rotation ;;

@@ -1,3 +1,5 @@
+also need to install agda.
+
 1lab:
 https://github.com/the1lab/1lab
 https://codeberg.org/1lab/mikan
@@ -35,3 +37,5 @@ https://github.com/AlienMuse/hyperion-tt -- new one
 
 
 https://github.com/acemoglu/q-cdtt/ -- also lets encode sphere and Wtype in grammar of this language
+
+also https://github.com/dc-mak/NumLin/ (suggested by https://github.com/groupoid to learn linear types + functional languages combination) (TODO https://www.cl.cam.ac.uk/~nk480/numlin.pdf)

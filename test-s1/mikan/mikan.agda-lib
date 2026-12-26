@@ -1,0 +1,11 @@
+name: s1-mikan
+include:
+  .
+  ../../1lab/src
+flags:
+  --prop
+  --no-load-primitives
+  --postfix-projections
+  -W noUnsupportedIndexedMatch
+  --experimental-lazy-instances
+  --quote-metas

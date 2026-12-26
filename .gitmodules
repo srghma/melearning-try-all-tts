@@ -1,0 +1,42 @@
+[submodule "1lab"]
+	path = 1lab
+	url = https://github.com/the1lab/1lab
+[submodule "cooltt"]
+	path = cooltt
+	url = https://github.com/redprl/cooltt
+[submodule "redtt"]
+	path = redtt
+	url = https://github.com/redprl/redtt
+[submodule "smalltt"]
+	path = smalltt
+	url = https://github.com/AndrasKovacs/smalltt
+[submodule "cctt"]
+	path = cctt
+	url = https://github.com/AndrasKovacs/cctt
+[submodule "yacctt"]
+	path = yacctt
+	url = https://github.com/mortberg/yacctt
+[submodule "cubicaltt"]
+	path = cubicaltt
+	url = https://github.com/mortberg/cubicaltt
+[submodule "mikan"]
+	path = mikan
+	url = https://codeberg.org/1lab/mikan
+[submodule "anders"]
+	path = anders
+	url = https://github.com/groupoid/anders
+[submodule "rzk"]
+	path = rzk
+	url = https://github.com/rzk-lang/rzk
+[submodule "narya"]
+	path = narya
+	url = https://github.com/gwaithimirdain/narya
+[submodule "hyperion-tt"]
+	path = hyperion-tt
+	url = https://github.com/AlienMuse/hyperion-tt
+[submodule "q-cdtt"]
+	path = q-cdtt
+	url = https://github.com/acemoglu/q-cdtt
+[submodule "NumLin"]
+	path = NumLin
+	url = https://github.com/dc-mak/NumLin

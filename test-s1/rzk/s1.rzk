@@ -1,0 +1,15 @@
+#lang rzk-1
+
+#set-option "rstt-safe" = "off"
+
+#data S1
+  :=
+    base
+  | loop : base =_{S1} base
+
+#define rec-S1-at-base
+  ( C : U)
+  ( b : C)
+  ( ℓ : b = b)
+  : rec-S1 C b ℓ base = b
+  := refl

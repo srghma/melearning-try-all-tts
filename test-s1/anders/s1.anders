@@ -1,0 +1,4 @@
+module s1 where
+import library/mathematics/homotopy/S1
+
+def loop1 : Path S¹ baseS1 baseS1 := loopS1

@@ -1,0 +1,13 @@
+; The circle as a higher inductive type in Hyperion's CHM syntax.
+(data S1 () 0
+  (base () () [])
+  (loop () (i) (wall (eq i 0) (con S1 base () () ()) (wall (eq i 1) (con S1 base () () ()) []))))
+
+(def base S1 (con S1 base () () ()))
+(def loop (path (i) S1 base base) (plam (i) (con S1 loop () () (i))))
+
+; loop · loop, with its two endpoints filled by the circle constructors.
+(def loop2 (path (i) S1 base base)
+  (plam (i) (comp (j) S1 (papp loop i) (wall (eq i 0) base (wall (eq i 1) (papp loop j) [])))))
+
+(def id-s1 (pi (x S1) S1) (lam (x) (hit-elim (y) S1 x base loop)))
