@@ -1,0 +1,22 @@
+-- Cartesian diagonal cofibration: src = trg may be i = j.
+def path (A : type) (a b : A) : type :=
+  ext i => A with [i=0 => a | i=1 => b]
+
+def diagonal-coe (A : 𝕀 → type) (i j : 𝕀) (x : A i) :
+  sub {A j} {i=j} x :=
+  coe A i j x
+
+-- cooltt has no user HIT declarations, so encode T² as S¹ × S¹.
+def torus : type := circle × circle
+
+def torus/base : torus := [base, base]
+
+def torus/loop1 : path torus torus/base torus/base :=
+  i => [loop i, base]
+
+def torus/loop2 : path torus torus/base torus/base :=
+  i => [base, loop i]
+
+-- The two coordinates give the torus square directly.
+def torus/square : (i j : 𝕀) → torus :=
+  i j => [loop i, loop j]

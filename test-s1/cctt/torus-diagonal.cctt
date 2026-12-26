@@ -1,0 +1,13 @@
+-- Native Cartesian diagonal in the connection construction.
+connAnd (A : U)(a b : A)(p : a = b) : (λ _. a) ={i. a = p i} p
+  := let sq (l k : I) : A := hcom 1 l [k=0 _. a; k=1. p] (p k);
+     λ i j. hcom 0 1 [i=0. sq 0; i=1. sq j; j=0. sq 0; j=1. sq i; i=j. sq i] a;
+
+connAndDiag (A : U)(a b : A)(p : a = b) : p = (λ i. connAnd A a b p i i) := λ _. p;
+
+-- A torus presented by a point, two loops, and a 2-cell.
+higher inductive torus :=
+    pt
+  | p-one (i : I) [i=0. pt; i=1. pt]
+  | p-two (i : I) [i=0. pt; i=1. pt]
+  | square (i j : I) [i=0. p-one j; i=1. p-one j; j=0. p-two i; j=1. p-two i];

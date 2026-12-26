@@ -4,8 +4,8 @@ Each directory contains the inputs for the repository/tool that checks them:
 
 | Directory | Input and checker |
 | --- | --- |
-| `agda/` | Cubical Agda and standard-library Agda tests |
-| `mikan/` | 1lab circle test checked by Mikan |
+| `agda/` | Cubical Agda and standard-library Agda tests, including torus/diagonal examples |
+| `mikan/` | 1lab circle and torus tests checked by Mikan |
 | `anders/` | Anders circle module |
 | `cctt/` | CCTT higher-inductive circle |
 | `cooltt/` | Cooltt circle and its `cooltt-lib` anchor |
@@ -32,3 +32,10 @@ just test-s1
 The Mikan/1lab check is a full dependency check and can take several minutes
 on a clean checkout. The recipe uses Mikan's normal interface cache so later
 runs are faster; generated `_build/` and `.mki` files are ignored by git.
+
+## Torus/diagonal comparison
+
+The test target also checks the focused torus, diagonal-face, connection-filler,
+and Eckmann–Hilton examples in cooltt, redtt, cctt, Cubical Agda, and Mikan.
+See [COMPARISON.md](COMPARISON.md) for the exact claims, library-backed results,
+and the correction to the Cartesian/De Morgan classification.

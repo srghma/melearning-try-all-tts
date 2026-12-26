@@ -1,0 +1,32 @@
+-- Double loop spaces and a self-contained Eckmann–Hilton square.
+Ω (A : U) (x : A) : U := x = x;
+Ω² (A : U) (x : A) : U := Ω (Ω A x) refl;
+
+-- Connection filler without using the diagonal face.
+connAnd' (A : U)(a b : A)(p : a = b) : (λ _. a) ={i. a = p i} p
+  := let sq (l k : I) : A := hcom 0 l [k=0 _. a; k=1. p] a;
+     λ i j. hcom 0 1 [i=0 _. a; i=1. sq j; j=0 _. a; j=1. sq i] a;
+
+connAndRefl (A : U)(a : A) : connAnd' A a a refl = refl
+  := λ m.
+     let sq (l k : I) : A := hcom 0 l [k=0 _. a; k=1 _. a; m=1 _. a] a;
+     λ i j. hcom 0 1 [i=0 _. a; i=1. sq j; j=0 _. a; j=1. sq i; m=1 _. a] a;
+
+squareConnAnd (A : U) (x : A) (p : Ω² A x)
+  : refl ={i. refl ={j. x ={k. A} p i j} (λ k. p i k)} refl
+  := λ i. hcom 0 1
+       [i=0 j. connAndRefl A x j;
+        i=1 j. connAndRefl A x j]
+       (connAnd' A (p i 0) (p i 1) (λ j. p i j));
+
+-- Eckmann–Hilton for two double loops.
+EH (A : U) (x : A) (p q : Ω² A x) : q ={i. p i = p i} q
+  := λ i j k.
+       hcom 0 1
+         [i=0 l. squareConnAnd A x q j k l;
+          i=1 l. squareConnAnd A x q j k l;
+          j=0 _. p i k;
+          j=1 _. p i k;
+          k=0 _. x;
+          k=1 l. q j l]
+         (p i k);
